@@ -2,13 +2,23 @@ start
   declarations
     num numbers[20]
     num count
+    num value
 
-  for count = 0 to 19 step 1
-    print "Enter a number"
-    get numbers[count]
-  endfor
+  count = 0
 
-  for count = 19 to 0 step -1
+  print "Enter a number or -1 to stop"
+  get value
+
+  while value ≠ -1 and count < 20
+    numbers[count] = value
+    count = count + 1
+    if count < 20
+      print "Enter a number or -1 to stop"
+      get value
+    endif
+  endwhile
+
+  for count = count - 1 to 0 step -1
     print numbers[count]
   endfor
 stop
