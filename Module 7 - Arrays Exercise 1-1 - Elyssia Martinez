@@ -1,0 +1,14 @@
+start
+  declarations
+    num numbers[20]
+    num count
+
+  for count = 0 to 19 step 1
+    print "Enter a number"
+    get numbers[count]
+  endfor
+
+  for count = 19 to 0 step -1
+    print numbers[count]
+  endfor
+stop
