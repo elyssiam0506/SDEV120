@@ -1,0 +1,29 @@
+start
+  declarations
+    string commonPasswords[10] = "123456", "12345678", "123456789", "admin", "1234", "Aa123456", "12345", "password", "123", "1234567890"
+    string password
+    num count
+    num found
+
+  print "Enter a password"
+  get password
+
+  found = 1
+
+  while found = 1
+    found = 0
+
+    for count = 0 to 9 step 1
+      if password = commonPasswords[count]
+        found = 1
+      endif
+    endfor
+  
+    if found = 1
+      print "That password is too common. Try another one"
+      get password
+    endif
+  endwhile
+
+  print "Password is accepted"
+stop
