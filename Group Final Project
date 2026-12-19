@@ -1,0 +1,132 @@
+Main Program
+START Main Program
+
+    DECLARE employeeCount
+    DECLARE firstName
+    DECLARE lastName
+    DECLARE employeeID
+    DECLARE dependents
+    DECLARE hoursWorked
+    DECLARE hourlyRate
+    DECLARE regularPay
+    DECLARE overtimePay
+    DECLARE grossPay
+    DECLARE stateTax
+    DECLARE federalTax
+    DECLARE preTaxAmount
+    DECLARE postTaxAmount
+
+    employeeCount = 1
+
+    WHILE employeeCount <= 10
+
+        CALL GetEmployeeInfo
+        CALL LookupPayRate
+        CALL CalculatePayroll
+        CALL SavePayrollRecord
+
+        employeeCount = employeeCount + 1
+
+    END WHILE
+
+END Main Program
+
+
+Module 1
+START GetEmployeeInfo
+
+    GET firstName
+    GET lastName
+    GET employeeID
+    GET dependents
+
+    WHILE dependents < 0
+        PRINT "Invalid number of dependents. Enter again."
+        GET dependents
+    END WHILE
+
+    GET hoursWorked
+
+    WHILE hoursWorked < 0
+        PRINT "Invalid hours worked. Enter again."
+        GET hoursWorked
+    END WHILE
+
+    IF hoursWorked > 40 THEN
+        PRINT "Overtime hours detected."
+    END IF
+
+    IF hoursWorked >= 80 THEN
+        PRINT "Hours worked seem unusually high. Please verify."
+    END IF
+
+END GetEmployeeInfo
+
+
+Module 2
+START LookupPayRate
+
+    DECLARE validID
+    validID = FALSE
+
+    WHILE validID = FALSE
+
+        IF employeeID = "0048" OR employeeID = "0011" OR employeeID = "0073" OR employeeID = "0026" OR employeeID = "0092" OR employeeID = "0057" OR employeeID = "0034" OR employeeID = "0081" OR employeeID = "0019" OR employeeID = "0065" THEN
+
+            hourlyRate = 19
+            validID = TRUE
+
+        ELSE
+
+            PRINT "Employee ID not found. Enter the ID again."
+            GET employeeID
+
+        END IF
+
+    END WHILE
+
+END LookupPayRate
+
+
+Module 3
+START CalculatePayroll
+
+    IF hoursWorked <= 40 THEN
+        regularPay = hoursWorked * hourlyRate
+        overtimePay = 0
+    ELSE
+        regularPay = 40 * hourlyRate
+        overtimePay = (hoursWorked - 40) * hourlyRate * 1.5
+    END IF
+
+    grossPay = regularPay + overtimePay
+
+    preTaxAmount = grossPay
+    stateTax = preTaxAmount * 0.056
+    federalTax = preTaxAmount * 0.079
+
+    postTaxAmount = preTaxAmount - stateTax - federalTax
+
+END CalculatePayroll
+
+
+Module 4
+START SavePayrollRecord
+
+    PRINT firstName
+    PRINT lastName
+    PRINT employeeID
+    PRINT dependents
+    PRINT hoursWorked
+    PRINT hourlyRate
+    PRINT regularPay
+    PRINT overtimePay
+    PRINT grossPay
+    PRINT preTaxAmount
+    PRINT stateTax
+    PRINT federalTax
+    PRINT postTaxAmount
+
+    SAVE payroll information to Excel spreadsheet
+
+END SavePayrollRecord
